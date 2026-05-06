@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sua visão — Dr. Divino · Jalapão</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:#FBF4E8;color:#2C1A0E;min-height:100vh}
+
+/* ── CAPA ── */
+.capa{
+  min-height:100svh;
+  background:linear-gradient(160deg,#5C1A06 0%,#9A3E14 38%,#C8682A 68%,#E8A040 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:3rem 2rem 4rem;position:relative;overflow:hidden;
+}
+.capa-glow{
+  position:absolute;top:-6rem;right:-6rem;
+  width:22rem;height:22rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,210,80,.22) 0%,transparent 65%);
+}
+.capa-duna{position:absolute;bottom:0;left:0;right:0;z-index:1}
+.capa-content{position:relative;z-index:2}
+.capa-kicker{
+  font-size:.68rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:1.2rem;
+}
+.capa h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.3rem,7.5vw,4.2rem);
+  line-height:1.03;color:#fff;margin-bottom:1rem;font-weight:900;
+}
+.capa h1 em{font-style:italic;color:#FFE08A}
+.capa-sub{
+  font-size:.9rem;line-height:1.78;color:rgba(255,255,255,.65);
+  max-width:400px;margin-bottom:2rem;font-weight:300;
+}
+.capa-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.chip{
+  font-size:.71rem;font-weight:600;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  color:rgba(255,255,255,.82);padding:.32rem .8rem;border-radius:999px;
+}
+.btn-start{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:#fff;color:#5C1A06;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;
+  padding:.95rem 2.2rem;border-radius:999px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,0,0,.28);transition:.2s;text-decoration:none;
+  width:fit-content;
+}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* ── BARRA ── */
+.barra{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,244,232,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(180,110,50,.14);
+  padding:.65rem 1.5rem;display:flex;align-items:center;gap:1rem;
+}
+.b-track{flex:1;height:5px;background:#E8D5B5;border-radius:999px;overflow:hidden}
+.b-fill{height:100%;background:linear-gradient(90deg,#7A2E0E,#E8A040);border-radius:999px;transition:width .4s;width:0%}
+.b-txt{font-size:.74rem;font-weight:700;color:#7A2E0E;white-space:nowrap}
+
+/* ── MAIN ── */
+.main{max-width:640px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+
+/* intro */
+.intro{
+  background:#fff;border-radius:18px;padding:1.8rem;margin-bottom:2.5rem;
+  box-shadow:0 2px 16px rgba(120,46,14,.08);border-left:5px solid #E8A040;
+}
+.intro h3{font-size:.93rem;font-weight:700;color:#2C1A0E;margin-bottom:.45rem}
+.intro p{font-size:.83rem;color:#6B4535;line-height:1.72}
+
+/* bloco */
+.bloco{
+  font-size:.67rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:#7A2E0E;display:flex;align-items:center;gap:.7rem;margin:3rem 0 1.2rem;
+}
+.bloco::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#C8844040,transparent)}
+
+/* conceito */
+.conceito{
+  background:linear-gradient(138deg,#4A1204,#8C3612);
+  border-radius:18px;padding:2rem;margin-bottom:1rem;color:#fff;
+}
+.c-tag{
+  font-size:.64rem;font-weight:700;letter-spacing:.14em;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.72);padding:.22rem .7rem;border-radius:999px;
+  margin-bottom:1rem;display:inline-block;
+}
+.conceito h3{
+  font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:700;
+  color:#FFE08A;margin-bottom:.8rem;line-height:1.22;
+}
+.conceito p{font-size:.82rem;line-height:1.72;color:rgba(255,255,255,.7)}
+.c-items{display:flex;flex-direction:column;gap:.45rem;margin-top:1.1rem}
+.ci{display:flex;gap:.55rem;font-size:.79rem;color:rgba(255,255,255,.65);line-height:1.45}
+.ci::before{content:'→';color:#FFE08A;flex-shrink:0;font-weight:700}
+
+/* modelo card */
+.modelo-card{
+  background:#fff;border-radius:16px;padding:1.7rem;margin-bottom:1rem;
+  box-shadow:0 2px 14px rgba(120,46,14,.08);border-top:3px solid #E8A040;
+}
+.modelo-card h4{font-size:.85rem;font-weight:700;color:#2C1A0E;margin-bottom:1.2rem}
+.modelo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.modelo-op{
+  border-radius:12px;padding:1.2rem;border:1.5px solid #EDD5B0;background:#FDFAF4;
+}
+.modelo-op.dest{
+  background:linear-gradient(135deg,#FEF0DC,#FDF6EC);border-color:#C06020;
+}
+.mo-icon{font-size:1.6rem;margin-bottom:.6rem}
+.mo-nome{font-size:.78rem;font-weight:700;color:#5C1A06;margin-bottom:.4rem}
+.mo-desc{font-size:.76rem;color:#6B4535;line-height:1.55}
+.mo-ex{
+  margin-top:.7rem;font-size:.72rem;color:#8B5530;
+  font-style:italic;line-height:1.45;
+}
+
+/* mercados */
+.merc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.5rem}
+.merc{
+  border-radius:10px;padding:.9rem 1rem;border:1.5px solid #EDD5B0;
+  background:#FDFAF4;display:flex;gap:.7rem;align-items:flex-start;
+}
+.merc-flag{font-size:1.3rem;flex-shrink:0}
+.merc-nome{font-size:.82rem;font-weight:700;color:#2C1A0E}
+.merc-sub{font-size:.71rem;color:#8B6040;margin-top:.2rem;line-height:1.4}
+
+/* questão */
+.q{
+  background:#fff;border-radius:16px;padding:1.7rem;margin-bottom:1rem;
+  box-shadow:0 2px 12px rgba(120,46,14,.06);border:2px solid transparent;transition:.28s;
+}
+.q.ok{border-color:#4A9E72;box-shadow:0 2px 16px rgba(74,158,114,.13)}
+.qtopo{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1.25rem}
+.qnum{
+  min-width:2rem;height:2rem;border-radius:50%;background:#F5EBD8;
+  border:2px solid #C8844A;display:flex;align-items:center;justify-content:center;
+  font-size:.77rem;font-weight:700;color:#7A2E0E;flex-shrink:0;transition:.28s;
+}
+.q.ok .qnum{background:#4A9E72;border-color:#4A9E72;color:#fff;font-size:1rem}
+.qtexto{font-size:.92rem;font-weight:600;color:#2C1A0E;line-height:1.5}
+.qdica{font-size:.77rem;color:#8B6040;margin-top:.32rem;font-weight:400;line-height:1.55}
+
+/* opções */
+.ops{display:flex;flex-direction:column;gap:.5rem}
+.op{
+  display:flex;align-items:flex-start;gap:.75rem;padding:.82rem 1rem;
+  border-radius:10px;border:1.5px solid #EDD5B0;cursor:pointer;
+  background:#FDFAF4;transition:.18s;user-select:none;
+}
+.op:hover{border-color:#B05820;background:#FEF3E4}
+.op.on{border-color:#7A2E0E;background:#FEF0DC}
+.op.on .bola{background:#7A2E0E;border-color:#7A2E0E}
+.op.on .bola::after{opacity:1}
+.bola{
+  width:1.05rem;height:1.05rem;border-radius:50%;border:2px solid #C8844A;
+  flex-shrink:0;margin-top:.18rem;position:relative;transition:.18s;
+}
+.bola::after{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);width:.38rem;height:.38rem;
+  border-radius:50%;background:#fff;opacity:0;transition:.18s;
+}
+.otxt{font-size:.84rem;color:#3A1E08;line-height:1.45}
+.op.on .otxt{font-weight:600;color:#1A0800}
+
+/* aberta */
+.aberta{
+  width:100%;border:1.5px solid #EDD5B0;border-radius:10px;padding:.88rem 1rem;
+  font-family:'Nunito',sans-serif;font-size:.84rem;color:#2C1A0E;
+  background:#FDFAF4;resize:vertical;min-height:88px;line-height:1.6;
+  outline:none;transition:border-color .2s;
+}
+.aberta::placeholder{color:#B89070}
+.aberta:focus{border-color:#B05820;background:#FEF8F0}
+
+/* enviar */
+.enviar{
+  margin-top:2.5rem;
+  background:linear-gradient(138deg,#4A1204,#9A3E14);
+  border-radius:20px;padding:2.5rem 2rem;text-align:center;color:#fff;
+  box-shadow:0 8px 32px rgba(74,18,4,.3);
+}
+.env-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#FFE08A;line-height:1}
+.env-de{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:.2rem;margin-bottom:1.5rem}
+.enviar h3{font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:.45rem}
+.enviar p{font-size:.81rem;color:rgba(255,255,255,.62);margin-bottom:1.5rem;line-height:1.65}
+.btn-env{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  background:#FFE08A;color:#4A1204;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:.94rem;padding:1rem;
+  border-radius:999px;border:none;cursor:pointer;
+  width:100%;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:.2s;
+}
+.btn-env:disabled{opacity:.32;cursor:default}
+.btn-env:not(:disabled):hover{background:#fff;transform:translateY(-2px)}
+
+/* sucesso */
+#sucesso{display:none;text-align:center;padding:5rem 2rem;max-width:480px;margin:0 auto}
+#sucesso.vis{display:block}
+.s-ico{font-size:4rem;margin-bottom:1.2rem}
+#sucesso h2{font-family:'Playfair Display',serif;font-size:2rem;color:#5C1A06;margin-bottom:.8rem}
+#sucesso p{font-size:.88rem;color:#6B4535;line-height:1.78}
+
+@media(max-width:480px){
+  .capa{padding:2.5rem 1.5rem 3.5rem}
+  .main{padding:2rem 1rem 4rem}
+  .modelo-grid,.merc-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="capa">
+  <div class="capa-glow"></div>
+  <svg class="capa-duna" viewBox="0 0 390 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,55 Q75,12 155,50 Q235,85 310,32 Q355,8 390,42 L390,90 L0,90Z" fill="rgba(70,18,0,.22)"/>
+    <path d="M0,75 Q115,42 215,72 Q315,100 390,62 L390,90 L0,90Z" fill="rgba(0,0,0,.18)"/>
+  </svg>
+  <div class="capa-content">
+    <div class="capa-kicker">Jalapão · A visão de quem vive isso</div>
+    <h1>Dr. Divino,<br><em>o Jalapão precisa</em><br>da sua voz.</h1>
+    <p class="capa-sub">Você é empresário e morador do Jalapão. Tenho perguntas sobre o turismo da região, as agências, e uma ideia que quero que você avalie com a sua visão de quem está lá.</p>
+    <div class="capa-chips">
+      <span class="chip">⏱️ ~5 minutos</span>
+      <span class="chip">💬 13 perguntas</span>
+      <span class="chip">🔒 Só entre nós</span>
+    </div>
+    <a href="#inicio" class="btn-start">Vamos lá 🌿</a>
+  </div>
+</section>
+
+<div class="barra">
+  <div class="b-track"><div class="b-fill" id="fill"></div></div>
+  <div class="b-txt" id="btxt">0 / 13</div>
+</div>
+
+<div class="main" id="inicio">
+
+  <div class="intro">
+    <h3>Por que estou perguntando isso?</h3>
+    <p>Estou avaliando uma plataforma digital para conectar o Jalapão com turistas do mundo inteiro — especialmente de países que hoje mal sabem que o Jalapão existe. Antes de qualquer passo, preciso da visão de quem realmente conhece a região por dentro.</p>
+  </div>
+
+  <!-- BLOCO 1: AGÊNCIAS -->
+  <div class="bloco">🏢 O poder das agências</div>
+
+  <div class="q" id="q1">
+    <div class="qtopo"><div class="qnum" id="n1">1</div>
+      <div>
+        <div class="qtexto">As agências que operam no Jalapão ajudam ou atrapalham os negócios locais a crescerem?</div>
+        <div class="qdica">Sem filtro — é a pergunta mais honesta do questionário.</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q1','n1')"><div class="bola"></div><div class="otxt">Ajudam muito — trazem volume que a gente não conseguiria sozinho</div></div>
+      <div class="op" onclick="pick(this,'q1','n1')"><div class="bola"></div><div class="otxt">Ajudam parcialmente — mas ficam com boa parte do valor</div></div>
+      <div class="op" onclick="pick(this,'q1','n1')"><div class="bola"></div><div class="otxt">Mais atrapalham — controlam o turista e sobra pouco para o negócio local</div></div>
+      <div class="op" onclick="pick(this,'q1','n1')"><div class="bola"></div><div class="otxt">Monopolizam e tratam o empresário local como prestador de serviço, não parceiro</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q2">
+    <div class="qtopo"><div class="qnum" id="n2">2</div>
+      <div>
+        <div class="qtexto">O turista que chega via agência tem liberdade de escolher qual negócio local quer usar — ou a agência decide tudo por ele?</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q2','n2')"><div class="bola"></div><div class="otxt">Total liberdade — a agência só cuida da logística</div></div>
+      <div class="op" onclick="pick(this,'q2','n2')"><div class="bola"></div><div class="otxt">Parcialmente — a agência influencia mas o turista ainda escolhe</div></div>
+      <div class="op" onclick="pick(this,'q2','n2')"><div class="bola"></div><div class="otxt">A agência decide quase tudo — o turista vai onde ela leva</div></div>
+      <div class="op" onclick="pick(this,'q2','n2')"><div class="bola"></div><div class="otxt">As agências têm acordos exclusivos — quem não está na rede delas fica invisível</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 2: TURISTA ESTRANGEIRO -->
+  <div class="bloco">🌍 O turista estrangeiro</div>
+
+  <div class="q" id="q3">
+    <div class="qtopo"><div class="qnum" id="n3">3</div>
+      <div>
+        <div class="qtexto">Na sua percepção, por que ainda chegam poucos estrangeiros no Jalapão comparado ao potencial imenso do lugar?</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q3','n3')"><div class="bola"></div><div class="otxt">O Jalapão não aparece em inglês, espanhol ou outros idiomas — eles não nos encontram</div></div>
+      <div class="op" onclick="pick(this,'q3','n3')"><div class="bola"></div><div class="otxt">Acesso difícil — distância e logística afastam quem vem de longe</div></div>
+      <div class="op" onclick="pick(this,'q3','n3')"><div class="bola"></div><div class="otxt">Falta estrutura para receber turista internacional — idioma, pagamento, suporte</div></div>
+      <div class="op" onclick="pick(this,'q3','n3')"><div class="bola"></div><div class="otxt">As agências que trazem estrangeiro ficam com tudo — o negócio local não se beneficia</div></div>
+      <div class="op" onclick="pick(this,'q3','n3')"><div class="bola"></div><div class="otxt">Já vêm mais do que as pessoas percebem</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q4">
+    <div class="qtopo"><div class="qnum" id="n4">4</div>
+      <div>
+        <div class="qtexto">O turista estrangeiro, quando aparece, costuma gastar mais ou menos que o turista brasileiro?</div>
+        <div class="qdica">Pela sua observação no dia a dia — sem precisar ser exato.</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q4','n4')"><div class="bola"></div><div class="otxt">Muito mais — valoriza a experiência e paga sem questionar</div></div>
+      <div class="op" onclick="pick(this,'q4','n4')"><div class="bola"></div><div class="otxt">Um pouco mais — mas a diferença não é enorme</div></div>
+      <div class="op" onclick="pick(this,'q4','n4')"><div class="bola"></div><div class="otxt">Igual — o brasileiro que vem ao Jalapão já é de alto poder aquisitivo</div></div>
+      <div class="op" onclick="pick(this,'q4','n4')"><div class="bola"></div><div class="otxt">Não tenho base — são poucos estrangeiros ainda para comparar</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 3: O CONCEITO -->
+  <div class="bloco">💡 Uma ideia para você avaliar</div>
+
+  <div class="conceito">
+    <div class="c-tag">CONCEITO · Leia antes de responder</div>
+    <h3>Uma plataforma do Jalapão para o mundo inteiro</h3>
+    <p>Criar uma plataforma em vários idiomas — inglês, espanhol, francês, e futuramente asiáticos — onde turistas do mundo inteiro descobrem e reservam experiências no Jalapão direto com os negócios locais, sem intermediário de agência.</p>
+    <div class="c-items">
+      <div class="ci">Fase 1 — turistas estrangeiros de países que hoje mal sabem que o Jalapão existe</div>
+      <div class="ci">Fase 2 — abre para turistas brasileiros também</div>
+      <div class="ci">Cada negócio local com perfil, fotos, vídeos e calendário de reservas</div>
+      <div class="ci">Automação de WhatsApp — confirmação, lembrete e pós-visita no automático</div>
+      <div class="ci">O turista reserva e paga online — dinheiro direto para o negócio local</div>
+    </div>
+  </div>
+
+  <!-- mercados -->
+  <div class="modelo-card" style="border-top-color:#C8682A">
+    <h4>🌐 Mercados além de EUA e Europa — o que existe mas ninguém explorou ainda</h4>
+    <div class="merc-grid">
+      <div class="merc">
+        <div class="merc-flag">🌏</div>
+        <div>
+          <div class="merc-nome">Ásia-Pacífico</div>
+          <div class="merc-sub">Maior mercado de turismo de aventura do mundo — USD 177 bi em 2025. Japonês, coreano, australiano adoram natureza exótica e experiências únicas.</div>
+        </div>
+      </div>
+      <div class="merc">
+        <div class="merc-flag">🌍</div>
+        <div>
+          <div class="merc-nome">África do Sul + Nigéria</div>
+          <div class="merc-sub">Crescendo 16% ao ano. Classe média alta africana busca destinos de aventura e natureza fora do continente.</div>
+        </div>
+      </div>
+      <div class="merc">
+        <div class="merc-flag">🇦🇷</div>
+        <div>
+          <div class="merc-nome">Argentina + Chile</div>
+          <div class="merc-sub">Vizinhos, fácil acesso, cultura de aventura. Já vêm — mas sem estrutura para reservar direto.</div>
+        </div>
+      </div>
+      <div class="merc">
+        <div class="merc-flag">🇫🇷</div>
+        <div>
+          <div class="merc-nome">França + Alemanha</div>
+          <div class="merc-sub">Europeu de alto poder aquisitivo que busca destinos únicos, sustentáveis e fora do circuito tradicional.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q" id="q5">
+    <div class="qtopo"><div class="qnum" id="n5">5</div>
+      <div>
+        <div class="qtexto">Na sua visão de quem vive o Jalapão — essa ideia de plataforma para turistas do mundo inteiro é viável para a região?</div>
+        <div class="qdica">Levando em conta a realidade do lugar, não só a teoria.</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q5','n5')"><div class="bola"></div><div class="otxt">Sim, viável e necessário — faz falta há muito tempo</div></div>
+      <div class="op" onclick="pick(this,'q5','n5')"><div class="bola"></div><div class="otxt">Viável, mas difícil — exige muito trabalho de adesão dos negócios locais</div></div>
+      <div class="op" onclick="pick(this,'q5','n5')"><div class="bola"></div><div class="otxt">Talvez no futuro — o Jalapão ainda não tem estrutura para isso</div></div>
+      <div class="op" onclick="pick(this,'q5','n5')"><div class="bola"></div><div class="otxt">Difícil — as agências têm poder para resistir e atrapalhar</div></div>
+      <div class="op" onclick="pick(this,'q5','n5')"><div class="bola"></div><div class="otxt">Não acredito — o turista quer pacote completo, não montar por conta</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q6">
+    <div class="qtopo"><div class="qnum" id="n6">6</div>
+      <div>
+        <div class="qtexto">Começar só pelo turista estrangeiro — antes de abrir para brasileiros — faz sentido para você?</div>
+        <div class="qdica">A lógica é: estrangeiro não tem como chegar hoje sem agência. Brasileiro já tem alternativas.</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q6','n6')"><div class="bola"></div><div class="otxt">Faz muito sentido — é exatamente o gap que existe hoje</div></div>
+      <div class="op" onclick="pick(this,'q6','n6')"><div class="bola"></div><div class="otxt">Faz sentido, mas seria mais fácil começar pelo brasileiro e depois expandir</div></div>
+      <div class="op" onclick="pick(this,'q6','n6')"><div class="bola"></div><div class="otxt">Não faz diferença — os dois públicos deveriam vir juntos desde o início</div></div>
+      <div class="op" onclick="pick(this,'q6','n6')"><div class="bola"></div><div class="otxt">Não sei — nunca pensei nessa separação</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 4: MODELO DE NEGÓCIO -->
+  <div class="bloco">💰 Como os negócios locais pagariam</div>
+
+  <div class="modelo-card">
+    <h4>⚖️ Duas formas possíveis de cobrar dos negócios locais — qual faz mais sentido?</h4>
+    <div class="modelo-grid">
+      <div class="modelo-op">
+        <div class="mo-icon">📅</div>
+        <div class="mo-nome">Plano mensal fixo</div>
+        <div class="mo-desc">O negócio paga um valor fixo por mês para estar na plataforma — independente de quantas reservas vieram.</div>
+        <div class="mo-ex">Ex: R$197 a R$497/mês conforme o plano escolhido</div>
+      </div>
+      <div class="modelo-op dest">
+        <div class="mo-icon">🤝</div>
+        <div class="mo-nome">% por reserva confirmada</div>
+        <div class="mo-desc">O negócio não paga nada fixo — só uma porcentagem quando o turista efetivamente reserva e paga.</div>
+        <div class="mo-ex">Ex: 8% a 12% de comissão por reserva — zero custo sem resultado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q" id="q7">
+    <div class="qtopo"><div class="qnum" id="n7">7</div>
+      <div>
+        <div class="qtexto">Para os outros empresários do Jalapão que você conhece — qual modelo de pagamento acha que eles prefeririam e topariam mais fácil?</div>
+        <div class="qdica">Pela sua percepção de quem conhece os outros donos de negócio da região.</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q7','n7')"><div class="bola"></div><div class="otxt">Plano mensal fixo — preferem saber exatamente o que vão pagar todo mês</div></div>
+      <div class="op" onclick="pick(this,'q7','n7')"><div class="bola"></div><div class="otxt">% por reserva — preferem pagar só quando vier resultado de verdade</div></div>
+      <div class="op" onclick="pick(this,'q7','n7')"><div class="bola"></div><div class="otxt">Depende do empresário — os mais antenados topam o fixo, os conservadores preferem % por resultado</div></div>
+      <div class="op" onclick="pick(this,'q7','n7')"><div class="bola"></div><div class="otxt">Nenhum dos dois — empresário local ainda não tem cultura de pagar por plataforma digital</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q8">
+    <div class="qtopo"><div class="qnum" id="n8">8</div>
+      <div>
+        <div class="qtexto">E para os outros empresários do Jalapão — uma plataforma assim de divulgação internacional seria boa para os negócios deles?</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q8','n8')"><div class="bola"></div><div class="otxt">Sim — a maioria ia adorar ter mais independência das agências</div></div>
+      <div class="op" onclick="pick(this,'q8','n8')"><div class="bola"></div><div class="otxt">Para alguns sim — os mais antenados e com visão de crescimento</div></div>
+      <div class="op" onclick="pick(this,'q8','n8')"><div class="bola"></div><div class="otxt">Poucos — muitos têm medo de perder o relacionamento com as agências</div></div>
+      <div class="op" onclick="pick(this,'q8','n8')"><div class="bola"></div><div class="otxt">Dificilmente — o empresário local ainda não tem essa visão digital</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 5: PARA O NEGÓCIO DELE -->
+  <div class="bloco">🚀 Para a UTV Xtreme</div>
+
+  <div class="q" id="q9">
+    <div class="qtopo"><div class="qnum" id="n9">9</div>
+      <div>
+        <div class="qtexto">Para a UTV Xtreme — uma plataforma assim de divulgação internacional seria boa para o seu negócio?</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q9','n9')"><div class="bola"></div><div class="otxt">Sim — seria um divisor de águas, especialmente para turistas estrangeiros</div></div>
+      <div class="op" onclick="pick(this,'q9','n9')"><div class="bola"></div><div class="otxt">Seria bom, mas não é a prioridade do momento</div></div>
+      <div class="op" onclick="pick(this,'q9','n9')"><div class="bola"></div><div class="otxt">Talvez — depende muito de quantos turistas de fato chegassem</div></div>
+      <div class="op" onclick="pick(this,'q9','n9')"><div class="bola"></div><div class="otxt">Não — nosso problema não é falta de divulgação internacional</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q10">
+    <div class="qtopo"><div class="qnum" id="n10">10</div>
+      <div>
+        <div class="qtexto">Para a UTV Xtreme — qual modelo de pagamento você pessoalmente preferiria?</div>
+        <div class="qdica">Pensando no que funciona melhor para o seu fluxo de caixa e operação.</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q10','n10')"><div class="bola"></div><div class="otxt">Plano mensal fixo — prefiro saber o que pago todo mês e ter acesso garantido</div></div>
+      <div class="op" onclick="pick(this,'q10','n10')"><div class="bola"></div><div class="otxt">% por reserva — prefiro pagar só quando vier resultado de verdade</div></div>
+      <div class="op" onclick="pick(this,'q10','n10')"><div class="bola"></div><div class="otxt">Um período gratuito primeiro para testar — depois conversamos sobre pagamento</div></div>
+      <div class="op" onclick="pick(this,'q10','n10')"><div class="bola"></div><div class="otxt">Ainda não sei — precisaria entender melhor antes de decidir</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q11">
+    <div class="qtopo"><div class="qnum" id="n11">11</div>
+      <div>
+        <div class="qtexto">A automação de WhatsApp — resposta automática, confirmação de reserva, lembrete para o turista — resolveria um problema real na operação da UTV Xtreme?</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q11','n11')"><div class="bola"></div><div class="otxt">Sim — hoje perdemos tempo e às vezes clientes por demora em responder</div></div>
+      <div class="op" onclick="pick(this,'q11','n11')"><div class="bola"></div><div class="otxt">Ajudaria bastante — especialmente na alta temporada quando o volume explode</div></div>
+      <div class="op" onclick="pick(this,'q11','n11')"><div class="bola"></div><div class="otxt">Um pouco — já temos uma rotina que funciona razoavelmente</div></div>
+      <div class="op" onclick="pick(this,'q11','n11')"><div class="bola"></div><div class="otxt">Não — preferimos o contato direto e pessoal com cada cliente</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 6: VISÃO FINAL -->
+  <div class="bloco">✍️ Para fechar</div>
+
+  <div class="q" id="q12">
+    <div class="qtopo"><div class="qnum" id="n12">12</div>
+      <div>
+        <div class="qtexto">Daqui a 5 anos, como você imagina o Jalapão se nada mudar no modelo atual de turismo?</div>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op" onclick="pick(this,'q12','n12')"><div class="bola"></div><div class="otxt">Crescendo bem — o destino vai se valorizar sozinho</div></div>
+      <div class="op" onclick="pick(this,'q12','n12')"><div class="bola"></div><div class="otxt">Estagnado — sem mudança estrutural, cresce pouco</div></div>
+      <div class="op" onclick="pick(this,'q12','n12')"><div class="bola"></div><div class="otxt">As agências grandes vão dominar ainda mais e os locais perdem espaço</div></div>
+      <div class="op" onclick="pick(this,'q12','n12')"><div class="bola"></div><div class="otxt">Vira destino de massa e perde o que tem de especial</div></div>
+    </div>
+  </div>
+
+  <div class="q" id="q13">
+    <div class="qtopo"><div class="qnum" id="n13">13</div>
+      <div>
+        <div class="qtexto">Se pudesse mandar um recado para quem está pensando em criar essa plataforma — o que diria?</div>
+        <div class="qdica">Aviso, conselho, incentivo ou crítica. Vale tudo — é o que mais importa.</div>
+      </div>
+    </div>
+    <textarea class="aberta" id="t13" placeholder="Escreva à vontade…" oninput="checkAberta('q13','n13','t13')"></textarea>
+  </div>
+
+  <!-- ENVIAR -->
+  <div class="enviar">
+    <div class="env-num" id="envN">0</div>
+    <div class="env-de">de 13 perguntas respondidas</div>
+    <h3>Pronto para enviar?</h3>
+    <p>Clique abaixo e suas respostas chegam direto pelo WhatsApp — organizadas e prontas para a gente conversar.</p>
+    <button class="btn-env" id="btnEnv" onclick="enviar()" disabled>
+      📲 Enviar respostas agora
+    </button>
+  </div>
+
+</div>
+
+<div id="sucesso">
+  <div class="s-ico">🌅</div>
+  <h2>Valeu, Dr. Divino!</h2>
+  <p>Suas respostas foram enviadas. Isso vale muito — é a visão de quem realmente conhece o Jalapão por dentro. Em breve conversamos sobre os próximos passos.</p>
+</div>
+
+<script>
+const R = {};
+const T = 13;
+const N = {
+  q1:  'Agências: ajudam ou atrapalham',
+  q2:  'Agências controlam o turista?',
+  q3:  'Por que poucos estrangeiros chegam',
+  q4:  'Estrangeiro gasta mais ou menos',
+  q5:  'Plataforma: viável para a região?',
+  q6:  'Começar só pelo estrangeiro faz sentido?',
+  q7:  'Modelo preferido pelos empresários da região',
+  q8:  'Plataforma seria boa para os outros empresários?',
+  q9:  'Plataforma seria boa para a UTV Xtreme?',
+  q10: 'Modelo preferido para a UTV Xtreme',
+  q11: 'Automação WhatsApp resolve problema na UTV?',
+  q12: 'Jalapão daqui a 5 anos sem mudança',
+  q13: 'Recado para quem vai criar a plataforma'
+};
+
+function pick(el, qId, nId) {
+  document.querySelectorAll('#' + qId + ' .op').forEach(o => o.classList.remove('on'));
+  el.classList.add('on');
+  R[qId] = el.querySelector('.otxt').textContent.trim();
+  done(qId, nId);
+  sync();
+}
+
+function checkAberta(qId, nId, tId) {
+  const v = document.getElementById(tId).value.trim();
+  if (v.length > 3) { R[qId] = v; done(qId, nId); }
+  else { delete R[qId]; undone(qId, nId); }
+  sync();
+}
+
+function done(qId, nId) {
+  document.getElementById(qId).classList.add('ok');
+  document.getElementById(nId).textContent = '✓';
+}
+function undone(qId, nId) {
+  document.getElementById(qId).classList.remove('ok');
+  document.getElementById(nId).textContent = nId.replace('n', '');
+}
+
+function sync() {
+  const c = Object.keys(R).length;
+  document.getElementById('envN').textContent = c;
+  document.getElementById('fill').style.width = (c / T * 100) + '%';
+  document.getElementById('btxt').textContent = c + ' / ' + T;
+  document.getElementById('btnEnv').disabled = c < T;
+}
+
+function enviar() {
+  let msg = '🌿 *Visão do Dr. Divino — Jalapão*\n\n';
+  Object.entries(R).forEach(([k, v]) => {
+    msg += '*' + N[k] + '*\n' + v + '\n\n';
+  });
+  msg += '_Enviado pelo questionário digital_';
+  const tel = '5563984565700'; // 👈 troque pelo seu número
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(msg), '_blank');
+  document.querySelector('.main').style.display = 'none';
+  const s = document.getElementById('sucesso');
+  s.style.display = 'block';
+  s.classList.add('vis');
+}
+</script>
+</body>
+</html>
